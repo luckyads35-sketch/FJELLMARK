@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="fjell">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FJELLMARK · nordic endurance · forged in frost</title>
+  <!-- Typography: stark sans + geometric serif with ice-hewn character -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root[data-theme="fjell"] {
+      --bg: #0a1217;
+      --surface: #101b22;
+      --surface-elevated: #15242e;
+      --text: #eef2f0;
+      --text-soft: #bcd0df;
+      --text-muted: #526c7c;
+      --accent: #5899b0;
+      --accent-glow: #74bed9;
+      --accent-deep: #2f6f84;
+      --accent-subtle: #1e3a44;
+      --border-light: #2a404d;
+      --shadow-sm: 0 12px 24px -8px rgba(0,0,0,0.6);
+      --shadow-lg: 0 28px 40px -12px rgba(0,0,0,0.9);
+      --transition: 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      --radius-card: 16px;
+      --grid-gap: 1.8rem;
+    }
+
+    :root[data-theme="icepeak"] {
+      --bg: #eef3f2;
+      --surface: #ffffff;
+      --surface-elevated: #f4fafc;
+      --text: #0f262f;
+      --text-soft: #2a5f72;
+      --text-muted: #9abecd;
+      --accent: #2c7e9c;
+      --accent-glow: #4699b9;
+      --accent-deep: #145f79;
+      --accent-subtle: #cde3ea;
+      --border-light: #cbdcdb;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--surface); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 20px; }
+
+    /* header — crisp, glacial */
+    .fjell-header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 18, 23, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--accent);
+      transition: var(--transition);
+    }
+    [data-theme="icepeak"] .fjell-header {
+      background: rgba(238, 243, 242, 0.92);
+      border-bottom-color: var(--accent-glow);
+    }
+
+    .nav-container-fjell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .brand-fjell {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--accent-glow), #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-transform: uppercase;
+    }
+    .brand-fjell small {
+      font-size: 0.55rem;
+      font-weight: 500;
+      background: var(--accent);
+      color: #0a1217;
+      padding: 2px 8px;
+      border-radius: 40px;
+      margin-left: 8px;
+      letter-spacing: 1px;
+      background-clip: unset;
+      -webkit-background-clip: unset;
+      color: #0a1217;
+    }
+
+    .nav-links-fjell {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+    .nav-links-fjell a {
+      color: var(--text-soft);
+      text-decoration: none;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+    .nav-links-fjell a:hover { color: var(--accent-glow); border-bottom: 2px solid var(--accent-glow); padding-bottom: 2px; }
+
+    .utility-fjell {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    #themeToggleFjell {
+      background: var(--accent-subtle);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .cart-icon-fjell {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+    }
+    .cart-count-fjell {
+      background: var(--accent);
+      color: #0a1217;
+      font-size: 0.55rem;
+      font-weight: 800;
+      border-radius: 30px;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -8px;
+      right: -14px;
+    }
+
+    /* hero — glaciaal peak */
+    .hero-frostbite {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover;
+      background-position: 50% 45%;
+    }
+    .hero-frostbite::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, #08161ecc 0%, #0f1f28bb 100%);
+      z-index: 1;
+    }
+    .hero-content-fjell {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      padding: 0 6%;
+    }
+    .hero-tag {
+      font-size: 0.6rem;
+      letter-spacing: 6px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--accent-glow);
+      border-left: 4px solid var(--accent);
+      padding-left: 14px;
+    }
+    .hero-fjell-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: clamp(4rem, 13vw, 7rem);
+      line-height: 1.0;
+      margin-bottom: 0.8rem;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .hero-badge {
+      font-size: 0.7rem;
+      font-weight: 500;
+      margin-bottom: 2rem;
+      background: rgba(88, 153, 176, 0.25);
+      display: inline-block;
+      padding: 0.45rem 1.2rem;
+      backdrop-filter: blur(5px);
+      border-radius: 60px;
+      font-weight: 500;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border: none;
+      padding: 0.85rem 2.2rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-block;
+      text-decoration: none;
+      color: #0a1217;
+      border-radius: 40px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    }
+    .btn-accent:hover {
+      background: var(--accent-glow);
+      transform: scale(0.98);
+      letter-spacing: 4px;
+    }
+
+    .collection-bar {
+      max-width: 1440px;
+      margin: 3rem auto 0.2rem auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.75rem;
+    }
+    .collection-bar h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .collection-bar span {
+      color: var(--accent-glow);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    /* product grid — frost-resistant minimalism */
+    .grid-nordic {
+      max-width: 1440px;
+      margin: 2rem auto 5rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--grid-gap);
+    }
+
+    .product-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: var(--transition);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-lg);
+    }
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--surface-elevated);
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .product-card:hover .card-media img { transform: scale(1.04); }
+    .quick-actions {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(16, 27, 34, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem;
+      opacity: 0;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .product-card:hover .quick-actions { opacity: 1; }
+    .quick-actions button {
+      background: var(--accent);
+      border: none;
+      width: 90%;
+      padding: 0.6rem;
+      font-size: 0.55rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #0e1a21;
+      border-radius: 60px;
+    }
+    .quick-actions button:hover { background: white; color: #101b22; }
+
+    .product-meta {
+      padding: 1rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .info-side h4 {
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-glow);
+      letter-spacing: 2px;
+    }
+    .info-side h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .pricing { text-align: right; }
+    .sale-price { font-weight: 800; font-size: 1rem; }
+    .orig-price { font-size: 0.65rem; text-decoration: line-through; color: var(--text-muted); margin-left: 0.3rem; }
+
+    /* cart panel — alpine inspired */
+    .cart-overlay-fjell {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(24px);
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .cart-overlay-fjell.active { visibility: visible; opacity: 1; }
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 520px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      box-shadow: var(--shadow-lg);
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-overlay-fjell.active .cart-panel { transform: translateX(0); }
+    .cart-panel-header {
+      padding: 1.4rem;
+      border-bottom: 1px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-panel-header h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent-glow);
+    }
+    .close-cart-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .cart-items-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .cart-entry {
+      display: flex;
+      gap: 1rem;
+      padding: 0.8rem;
+      background: var(--surface-elevated);
+      border-radius: 14px;
+      border-left: 4px solid var(--accent);
+      position: relative;
+    }
+    .cart-entry-img {
+      width: 70px;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .cart-entry-details { flex: 1; }
+    .cart-entry-name {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .cart-entry-price { font-size: 0.8rem; color: var(--accent-glow); margin-top: 3px; }
+    .cart-qty {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .qty-btn {
+      background: var(--accent-subtle);
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .qty-btn:hover { background: var(--accent); color: #111; }
+    .remove-entry {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .cart-footer-summary {
+      padding: 1.5rem;
+      border-top: 2px solid var(--accent);
+      background: var(--surface);
+    }
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+    .checkout-action {
+      width: 100%;
+      background: var(--accent);
+      border: none;
+      padding: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      border-radius: 80px;
+      transition: 0.2s;
+      color: #0a1217;
+    }
+    .checkout-action:hover { background: var(--accent-glow); transform: scale(0.98);}
+    .empty-cart-message { text-align: center; color: var(--text-soft); padding: 2rem; font-size: 0.8rem;}
+
+    footer {
+      background: var(--surface-elevated);
+      margin-top: 2rem;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--accent);
+    }
+    .footer-fjell-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .footer-brand {
+      font-family: 'Manrope', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-glow), #bde5f0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .footer-tag {
+      font-size: 0.55rem;
+      letter-spacing: 3px;
+      color: var(--text-soft);
+      margin: 0.6rem 0 1rem;
+    }
+    @media (max-width: 780px) {
+      .nav-container-fjell { flex-direction: column; gap: 0.6rem; }
+      .grid-nordic { gap: 1rem; }
+    }
+
+    /* modal — alpine lodge style */
+    .modal-fjell {
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(5, 15, 20, 0.97);
+      backdrop-filter: blur(24px);
+      transition: opacity 0.25s;
+    }
+    .lodge-card {
+      background: var(--surface);
+      max-width: 520px;
+      width: 100%;
+      border-radius: 28px;
+      border-top: 6px solid var(--accent);
+      padding: 2rem 2rem 2.2rem;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 35px 45px rgba(0,0,0,0.7);
+    }
+    .modal-close-icon {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .modal-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(88, 153, 176, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 2rem;
+      border-radius: 60px;
+      border: 1px solid var(--accent);
+      color: var(--accent-glow);
+    }
+    .modal-title-fjell {
+      font-family: 'Manrope', sans-serif;
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: var(--accent-glow);
+      margin-bottom: 0.2rem;
+    }
+    .modal-desc {
+      color: var(--text-soft);
+      line-height: 1.5;
+      font-size: 0.85rem;
+      margin: 0.8rem 0;
+    }
+    .modal-buttons-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.8rem; }
+    .btn-modal-primary {
+      background: var(--accent);
+      border: none;
+      padding: 0.7rem 2rem;
+      font-weight: 700;
+      font-size: 0.7rem;
+      border-radius: 80px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      color: #0e1a21;
+    }
+    .btn-modal-secondary {
+      background: transparent;
+      border: 1px solid var(--accent);
+      padding: 0.7rem 1.8rem;
+      border-radius: 80px;
+      font-weight: 600;
+      font-size: 0.7rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .modal-hidden { opacity: 0; pointer-events: none; transition: opacity 0.2s; display: none; }
+  </style>
+</head>
+<body>
+
+<!-- entry modal: FJELLMARK invitation -->
+<div id="entryModalFjell" class="modal-fjell">
+  <div class="lodge-card">
+    <button id="closeFjellModal" class="modal-close-icon"><i class="fas fa-snowflake"></i></button>
+    <div class="modal-icon"><i class="fas fa-mountain-sun"></i></div>
+    <h2 class="modal-title-fjell">FJELLMARK</h2>
+    <p class="modal-desc">Nordic shell · raw functionality · eternal ice. Garments shaped by the fjords and arctic winds. Step into the wild.</p>
+    <div class="modal-buttons-group">
+      <button id="enterFjellBtn" class="btn-modal-primary">ENTER THE FJORD</button>
+      <button id="laterFjellBtn" class="btn-modal-secondary">EXPLORE LATER</button>
+    </div>
+  </div>
+</div>
+
+<header class="fjell-header">
+  <div class="nav-container-fjell">
+    <div class="brand-fjell">FJELLMARK<small>· NORDIC</small></div>
+    <nav class="nav-links-fjell">
+      <a href="#shopFjell">COLLECTION</a>
+      <a href="#shopFjell">SHELL</a>
+      <a href="#shopFjell">INSULATION</a>
+      <a href="#">EXPEDITIONS</a>
+    </nav>
+    <div class="utility-fjell">
+      <button id="themeToggleFjell">🌊 ICE PEAK</button>
+      <div class="cart-icon-fjell" id="cartIconFjell">
+        <i class="fas fa-route"></i>
+        <span class="cart-count-fjell" id="cartCountFjell">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-frostbite">
+    <div class="hero-content-fjell">
+      <div class="hero-tag">BUILT FOR THE EDGE</div>
+      <h1 class="hero-fjell-title">FJELLMARK</h1>
+      <div class="hero-badge">First ascent: <strong>15% off</strong> your first expedition layer</div>
+      <a href="#shopFjell" class="btn-accent">EXPLORE GEAR →</a>
+    </div>
+  </section>
+
+  <div class="collection-bar" id="shopFjell">
+    <h2>Nordic Archive · Frostproof</h2>
+    <span>12 expedition pieces</span>
+  </div>
+
+  <div class="grid-nordic" id="productGridFjell"></div>
+</main>
+
+<footer>
+  <div class="footer-fjell-inner">
+    <div class="footer-brand">FJELLMARK</div>
+    <div class="footer-tag">NORWAY · SVALBARD · ALPS · ICELAND</div>
+    <p style="font-size:0.55rem; opacity:0.7;">© 2026 FJELLMARK — endurance over comfort, wilderness code.</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div id="cartOverlayFjell" class="cart-overlay-fjell">
+  <div class="cart-panel">
+    <div class="cart-panel-header">
+      <h3>🏔️ FJELL PACK</h3>
+      <button class="close-cart-btn" id="closeCartFjell"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items-list" id="cartItemsFjell">
+      <div class="empty-cart-message">Your pack is empty.<br>Add expedition gear.</div>
+    </div>
+    <div class="cart-footer-summary" id="cartFooterFjell" style="display: none;">
+      <div class="total-line"><span>Total (USD)</span><span id="cartTotalFjell">$0</span></div>
+      <button class="checkout-action" id="checkoutFjellBtn">⛰️ CLAIM EXPEDITION</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // FJELLMARK collection — rugged nordic utility
+  const fjellProducts = [
+    { id: 101, name: "Nordmark Parka", category: "OUTER", original: 895, price: 760, img: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=687&auto=format&fit=crop", alt: "parka" },
+    { id: 102, name: "Glacial Melange Shirt", category: "TOPS", original: 310, price: 263, img: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=687&auto=format&fit=crop", alt: "shirt" },
+    { id: 103, name: "Fjord Knit", category: "LAYER", original: 550, price: 467, img: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=715&auto=format&fit=crop", alt: "tunic" },
+    { id: 104, name: "Støl Pants", category: "BOTTOMS", original: 430, price: 365, img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=600&auto=format&fit=crop", alt: "pants" },
+    { id: 105, name: "Røros Anorak", category: "KNIT", original: 760, price: 646, img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600&auto=format&fit=crop", alt: "anorak" },
+    { id: 106, name: "Vidda Vest", category: "VEST", original: 390, price: 331, img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=687&auto=format&fit=crop", alt: "vest" },
+    { id: 107, name: "Breheimen Smock", category: "SMOCK", original: 990, price: 841, img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=687&auto=format&fit=crop", alt: "smock" },
+    { id: 108, name: "Jotunheim Coat", category: "COAT", original: 1250, price: 1062, img: "https://images.unsplash.com/photo-1598032895397-b9472444bf93?q=80&w=2070&auto=format&fit=crop", alt: "coat" },
+    { id: 109, name: "Rånd Cargo", category: "BOTTOMS", original: 490, price: 416, img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600&auto=format&fit=crop", alt: "cargo" },
+    { id: 110, name: "Nordkapp Hoodie", category: "HOODIE", original: 295, price: 250, img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=764&auto=format&fit=crop", alt: "hoodie" },
+    { id: 111, name: "Evje Permafrost", category: "OUTER", original: 1690, price: 1436, img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?q=80&w=688&auto=format&fit=crop", alt: "permafrost" },
+    { id: 112, name: "Driftwood Shacket", category: "SHIRT", original: 590, price: 501, img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?q=80&w=687&auto=format&fit=crop", alt: "shacket" }
+  ];
+
+  let cartNordic = [];
+
+  const cartOverlayElem = document.getElementById('cartOverlayFjell');
+  const cartIconBtn = document.getElementById('cartIconFjell');
+  const closeCartBtnElem = document.getElementById('closeCartFjell');
+  const cartContainer = document.getElementById('cartItemsFjell');
+  const cartFooterElem = document.getElementById('cartFooterFjell');
+  const cartTotalSpan = document.getElementById('cartTotalFjell');
+  const cartCountElem = document.getElementById('cartCountFjell');
+
+  function persistCart() { localStorage.setItem('FJELLMARK_CART', JSON.stringify(cartNordic)); }
+  function loadCartData() {
+    const storedCart = localStorage.getItem('FJELLMARK_CART');
+    if (storedCart) cartNordic = JSON.parse(storedCart);
+    renderNordicCart();
+    updateTotalCount();
+  }
+  function updateTotalCount() { cartCountElem.innerText = cartNordic.reduce((sum,i)=>sum+i.qty,0); }
+
+  function renderNordicCart() {
+    if (!cartContainer) return;
+    if (cartNordic.length === 0) {
+      cartContainer.innerHTML = '<div class="empty-cart-message">Your pack is empty.<br>Add expedition gear.</div>';
+      cartFooterElem.style.display = 'none';
+      updateTotalCount(); persistCart(); return;
+    }
+    cartFooterElem.style.display = 'block';
+    let html = ''; let total = 0;
+    cartNordic.forEach(item => {
+      total += item.price * item.qty;
+      html += `<div class="cart-entry" data-id="${item.id}">
+          <img class="cart-entry-img" src="${item.img}" alt="${item.name}">
+          <div class="cart-entry-details">
+            <div class="cart-entry-name">${item.name}</div>
+            <div class="cart-entry-price">$${item.price.toLocaleString()}</div>
+            <div class="cart-qty">
+              <button class="qty-btn dec-qty-fjell" data-id="${item.id}">−</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn inc-qty-fjell" data-id="${item.id}">+</button>
+            </div>
+          </div>
+          <button class="remove-entry" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button>
+        </div>`;
+    });
+    cartContainer.innerHTML = html;
+    cartTotalSpan.innerText = `$${total.toLocaleString()}`;
+    document.querySelectorAll('.dec-qty-fjell').forEach(btn => btn.addEventListener('click', () => modifyQty(parseInt(btn.dataset.id), -1)));
+    document.querySelectorAll('.inc-qty-fjell').forEach(btn => btn.addEventListener('click', () => modifyQty(parseInt(btn.dataset.id), 1)));
+    document.querySelectorAll('.remove-entry').forEach(btn => btn.addEventListener('click', () => eraseFromCart(parseInt(btn.dataset.id))));
+    updateTotalCount(); persistCart();
+  }
+  function modifyQty(pid, delta) {
+    const idx = cartNordic.findIndex(i=>i.id===pid);
+    if(idx !== -1){
+      const newQty = cartNordic[idx].qty + delta;
+      if(newQty <= 0) cartNordic.splice(idx,1);
+      else cartNordic[idx].qty = newQty;
+      renderNordicCart();
+    }
+  }
+  function eraseFromCart(pid){ cartNordic = cartNordic.filter(i=>i.id!==pid); renderNordicCart(); }
+  function addToNordicCart(pid){
+    const prod = fjellProducts.find(p=>p.id===pid);
+    if(!prod) return;
+    const exist = cartNordic.find(i=>i.id===pid);
+    if(exist) exist.qty += 1;
+    else cartNordic.push({id:prod.id, name:prod.name, price:prod.price, qty:1, img:prod.img});
+    renderNordicCart();
+    const btnAdd = document.querySelector(`.fjell-add-${pid}`);
+    if(btnAdd){ let orig = btnAdd.innerText; btnAdd.innerText="✓ ADDED"; setTimeout(()=>btnAdd.innerText=orig,700);}
+    cartOverlayElem.classList.add('active');
+  }
+
+  function renderFjellProducts() {
+    const grid = document.getElementById('productGridFjell');
+    if(!grid) return;
+    grid.innerHTML = '';
+    fjellProducts.forEach(p => {
+      const discVal = Math.round(((p.original-p.price)/p.original)*100);
+      const tile = document.createElement('div');
+      tile.className = 'product-card';
+      tile.innerHTML = `
+        <div class="card-media">
+          <img src="${p.img}" alt="${p.alt||p.name}" loading="lazy">
+          <div class="quick-actions"><button class="fjell-add-${p.id} add-fjell-btn" data-id="${p.id}">✦ ADD TO PACK</button></div>
+        </div>
+        <div class="product-meta">
+          <div class="info-side"><h4>${p.category}</h4><h3>${p.name}</h3></div>
+          <div class="pricing"><span class="sale-price">$${p.price.toLocaleString()}</span><span class="orig-price">$${p.original.toLocaleString()}</span><span style="font-size:0.55rem;color:var(--accent-glow);display:block;text-align:right;">-${discVal}%</span></div>
+        </div>`;
+      grid.appendChild(tile);
+    });
+    document.querySelectorAll('.add-fjell-btn').forEach(btn => btn.addEventListener('click',(e)=>{e.preventDefault(); addToNordicCart(parseInt(btn.dataset.id));}));
+  }
+
+  // THEME toggling for FJELLMARK (fjell / icepeak)
+  function initThemeFjell() {
+    const stored = localStorage.getItem('FJELLMARK-theme');
+    let theme = stored || 'fjell';
+    document.documentElement.setAttribute('data-theme', theme);
+    const toggleBtn = document.getElementById('themeToggleFjell');
+    if(toggleBtn) toggleBtn.textContent = theme === 'fjell' ? '❄️ ICE PEAK' : '🌊 FJELL MODE';
+  }
+  function toggleThemeFjell() {
+    const curr = document.documentElement.getAttribute('data-theme');
+    const next = curr === 'fjell' ? 'icepeak' : 'fjell';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('FJELLMARK-theme', next);
+    const toggleBtn = document.getElementById('themeToggleFjell');
+    if(toggleBtn) toggleBtn.textContent = next === 'fjell' ? '❄️ ICE PEAK' : '🌊 FJELL MODE';
+  }
+
+  // MODAL handling
+  const modalFjell = document.getElementById('entryModalFjell');
+  const enterFjell = document.getElementById('enterFjellBtn'), laterFjell = document.getElementById('laterFjellBtn'), closeFjellModal = document.getElementById('closeFjellModal');
+  function closeModalFjellFunc() {
+    if(modalFjell){
+      modalFjell.classList.add('modal-hidden');
+      setTimeout(()=>modalFjell.style.display='none',200);
+    }
+  }
+  if(enterFjell) enterFjell.addEventListener('click',closeModalFjellFunc);
+  if(laterFjell) laterFjell.addEventListener('click',closeModalFjellFunc);
+  if(closeFjellModal) closeFjellModal.addEventListener('click',closeModalFjellFunc);
+  if(modalFjell) modalFjell.addEventListener('click',(e)=>{ if(e.target===modalFjell) closeModalFjellFunc(); });
+
+  cartIconBtn?.addEventListener('click',()=>cartOverlayElem.classList.add('active'));
+  closeCartBtnElem?.addEventListener('click',()=>cartOverlayElem.classList.remove('active'));
+  cartOverlayElem?.addEventListener('click',(e)=>{ if(e.target===cartOverlayElem) cartOverlayElem.classList.remove('active'); });
+  document.getElementById('checkoutFjellBtn')?.addEventListener('click',()=>{ alert('Thank you for embracing nordic grit. Your expedition order is confirmed.'); cartNordic=[]; renderNordicCart(); cartOverlayElem.classList.remove('active'); });
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click',function(e){ const targetHash=this.getAttribute('href'); if(targetHash==="#") return; const section=document.querySelector(targetHash); if(section){ e.preventDefault(); section.scrollIntoView({behavior:'smooth'}); } }); });
+
+  renderFjellProducts();
+  initThemeFjell();
+  loadCartData();
+  document.getElementById('themeToggleFjell')?.addEventListener('click', toggleThemeFjell);
+</script>
+</body>
+</html>
